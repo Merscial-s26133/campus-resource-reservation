@@ -241,6 +241,16 @@ describe.skipIf(!configured)('Supabase integration', () => {
       .eq('booking_id', idOf('job reminder'))
       .eq('type', 'booking_reminder');
     expect(reminders.data).toHaveLength(1);
+
+    // FR-40: expiry and no-show are notified once each, even after two runs.
+    for (const [purpose, type] of [
+      ['job expire', 'booking_expired'],
+      ['job no-show', 'booking_no_show'],
+    ] as const) {
+      const notes = await service.from('notifications').select('id').eq('booking_id', idOf(purpose)).eq('type', type);
+      expect(notes.error).toBeNull();
+      expect(notes.data).toHaveLength(1);
+    }
   });
 
   it('suspension cancels future bookings and is audited', async () => {

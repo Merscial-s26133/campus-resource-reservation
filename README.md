@@ -15,6 +15,24 @@ requirements are in [`s26133_specifications.md`](s26133_specifications.md).
 
 Everything runs on free tiers. No email service and no custom domain are used.
 
+## Project documents
+
+| Phase | Document |
+| ----- | -------- |
+| P02 | [Sample application idea](docs/P02-Sample-Application-Idea.md) |
+| P03 | [Review and simplification](docs/P03-Review-and-Simplify.md) |
+| P04 | [Implementation plan](docs/P04-Implementation-Planning.md) |
+| P05 | [Core implementation](docs/P05-Core-Implementation.md) |
+| P06 | [Database and authentication setup](docs/P06-Database-and-Auth-Setup.md) |
+| P07 | [Local setup](docs/P07-Local-Setup.md) |
+| P08 | [Functional testing](docs/P08-Functional-Testing.md) |
+| P09 | [External API integration](docs/P09-External-API-Integration.md) |
+| P10 | [Pre-deployment review](docs/P10-Pre-deployment-Review.md) |
+| P11 | [Deployment support](docs/P11-Deployment-Support.md) |
+| P12 | [Debugging](docs/P12-Debugging.md) |
+| P13 | [Specification verification](docs/P13-Specification-Verification.md) |
+| P14 | [Documentation and user guide](docs/P14-Documentation.md) |
+
 ## How it works
 
 - **No double booking, ever.** `bookings` has a PostgreSQL exclusion constraint

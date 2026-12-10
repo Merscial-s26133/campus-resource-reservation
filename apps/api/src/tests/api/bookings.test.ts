@@ -344,6 +344,12 @@ describe('approval flow', () => {
       .send({ reason: 'Printer reserved for a course' });
     expect(res.status).toBe(200);
     expect(res.body).toMatchObject({ status: 'rejected', decisionReason: 'Printer reserved for a course' });
+    // FR-40: the member is told about the rejection.
+    expect(
+      h.repo.notifications.some(
+        (n) => n.type === 'booking_rejected' && n.recipientId === h.users.alice.id && n.bookingId === created.body.id,
+      ),
+    ).toBe(true);
   });
 
   it('acceptance 11: a manager cannot decide on a resource they do not manage', async () => {
