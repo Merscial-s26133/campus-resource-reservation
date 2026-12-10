@@ -33,7 +33,7 @@ jwt_expiry = 3600
 enable_signup = true
 
 [auth.email]
-enable_signup = true
+enabled = true
 # Confirmed decision (spec section 3): no email confirmation.
 enable_confirmations = false
 double_confirm_changes = false
