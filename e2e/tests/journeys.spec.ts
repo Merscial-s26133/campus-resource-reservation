@@ -9,7 +9,7 @@ test('guest browses, searches, filters and opens a resource', async ({ page }) =
   await page.getByRole('link', { name: 'Browse resources →' }).click();
   await expect(page.getByRole('heading', { name: 'Find a resource' })).toBeVisible();
 
-  await page.getByLabel('Search').fill(state.tag);
+  await page.getByLabel('Search', { exact: true }).fill(state.tag);
   await page.getByLabel('Category').selectOption({ label: state.categoryName });
   await page.getByRole('button', { name: 'Apply' }).click();
   await expect(page.getByText('2 resources')).toBeVisible();
@@ -22,14 +22,14 @@ test('guest browses, searches, filters and opens a resource', async ({ page }) =
 test('member registers, books an auto resource, sees it and cancels it', async ({ page }) => {
   await page.goto('/register');
   await page.getByLabel('Display name').fill('New Member');
-  await page.getByLabel('Email').fill(`${state.tag}-newcomer@example.com`);
+  await page.getByLabel('Email').fill(`${state.tag}-newcomer${test.info().retry}@example.com`);
   const password = newPassword();
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByLabel('Confirm password').fill(password);
   await page.getByRole('button', { name: 'Create account' }).click();
   await expect(page).toHaveURL(/\/resources$/);
 
-  await prepareBooking(page, state.autoResource.id, '14:00', 'E2E study session');
+  await prepareBooking(page, state.autoResource.id, test.info().retry ? '16:00' : '14:00', 'E2E study session');
   await page.getByRole('button', { name: 'Book now' }).click();
   await expect(page).toHaveURL(/\/bookings\/[0-9a-f-]{36}$/);
   await expect(page.getByText('Confirmed', { exact: true })).toBeVisible();
@@ -50,7 +50,7 @@ test('member books a manual resource, manager approves, member is notified live'
   const manager = await managerContext.newPage();
 
   await signIn(member, state.users.alice);
-  await prepareBooking(member, state.manualResource.id, '10:00', 'E2E approval flow');
+  await prepareBooking(member, state.manualResource.id, test.info().retry ? '12:00' : '10:00', 'E2E approval flow');
   await member.getByRole('button', { name: 'Request booking' }).click();
   await expect(member.getByText('Pending', { exact: true })).toBeVisible();
   await member.goto('/dashboard');
@@ -73,8 +73,8 @@ test('two browsers book the same slot: only one succeeds', async ({ browser }) =
   const [first, second] = await Promise.all(contexts.map((c) => c.newPage()));
   await signIn(first!, state.users.bob);
   await signIn(second!, state.users.carol);
-  await prepareBooking(first!, state.autoResource.id, '11:00', 'E2E race one');
-  await prepareBooking(second!, state.autoResource.id, '11:00', 'E2E race two');
+  await prepareBooking(first!, state.autoResource.id, test.info().retry ? '13:00' : '11:00', 'E2E race one');
+  await prepareBooking(second!, state.autoResource.id, test.info().retry ? '13:00' : '11:00', 'E2E race two');
 
   await Promise.all([
     first!.getByRole('button', { name: 'Book now' }).click(),

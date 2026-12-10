@@ -1,7 +1,8 @@
 import type { ReactElement } from 'react';
-import { createBrowserRouter, Link, RouterProvider } from 'react-router';
+import { createBrowserRouter, Link, RouterProvider, useRouteError } from 'react-router';
 import { Layout } from './components/Layout';
-import { EmptyState } from './components/ui';
+import { ToastProvider } from './components/Toaster';
+import { EmptyState, ErrorState } from './components/ui';
 import { AdminAudit, AdminLayout, AdminOverview, AdminResources, AdminUsers } from './features/admin/AdminPages';
 import { RegisterPage, SignInPage } from './features/auth/AuthPages';
 import { RequireAuth } from './features/auth/RequireAuth';
@@ -29,9 +30,28 @@ const member = (el: ReactElement) => <RequireAuth>{el}</RequireAuth>;
 const staff = (el: ReactElement) => <RequireAuth roles={['manager', 'admin']}>{el}</RequireAuth>;
 const admin = (el: ReactElement) => <RequireAuth roles={['admin']}>{el}</RequireAuth>;
 
+/** Shown instead of a blank page if a render error escapes a page. */
+function CrashScreen() {
+  const error = useRouteError();
+  return (
+    <div className="mx-auto max-w-xl px-4 py-16">
+      <ErrorState error={error instanceof Error ? error : new Error('Unexpected error')} onRetry={() => window.location.reload()} />
+      <a href="/" className="mt-4 inline-block font-bold text-signal underline">
+        Back to the home page
+      </a>
+    </div>
+  );
+}
+
 const router = createBrowserRouter([
   {
-    element: <Layout />,
+    // Toasts render router links, so they live inside the router.
+    element: (
+      <ToastProvider>
+        <Layout />
+      </ToastProvider>
+    ),
+    errorElement: <CrashScreen />,
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/resources', element: <CataloguePage /> },
