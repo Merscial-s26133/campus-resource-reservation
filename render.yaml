@@ -1,0 +1,76 @@
+# Render Blueprint (spec section 12.3): the Express API and the static web app.
+# Secrets use `sync: false`: Render asks for their values when the Blueprint
+# is first applied, and they are never stored in this repository.
+services:
+  - type: web
+    name: campus-reservation-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: apps/api
+    # TypeScript is a dev dependency, so install dev dependencies for the build.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      # Exact URL of the static site below, for example
+      # https://campus-reservation-web.onrender.com (no trailing slash).
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: CAMPUS_TIMEZONE
+        value: Asia/Tokyo
+      - key: MAX_ACTIVE_BOOKINGS_PER_USER
+        value: "5"
+      - key: CHECKIN_GRACE_MINUTES
+        value: "15"
+
+  - type: web
+    name: campus-reservation-web
+    runtime: static
+    rootDir: apps/web
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: dist
+    autoDeploy: true
+    pullRequestPreviewsEnabled: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Public URL of the API service above, for example
+      # https://campus-reservation-api.onrender.com
+      - key: VITE_API_URL
+        sync: false
+      - key: VITE_SUPABASE_URL
+        sync: false
+      # The public anon (publishable) key only. Never the service role key.
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: VITE_CAMPUS_TIMEZONE
+        value: Asia/Tokyo

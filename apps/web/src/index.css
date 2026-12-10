@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * "Timetable" design system: warm paper and ink, a vermilion signal colour,
+ * hatched busy slots. Contrast pairs are chosen for WCAG AA (NFR-06).
+ */
+@theme {
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-paper: #f3efe6;
+  --color-paper-2: #ebe5d8;
+  --color-card: #fbf9f4;
+  --color-ink: #1c1a16;
+  --color-ink-2: #4a463d;
+  --color-ink-3: #6e685c;
+  --color-rule: #d6cfbf;
+  --color-signal: #c8431f;
+  --color-signal-soft: #f6dccf;
+  --color-free: #2c6a4c;
+  --color-free-soft: #d7eadf;
+  --color-wait: #8a5a00;
+  --color-wait-soft: #f5e6c4;
+  --color-info: #285a8c;
+  --color-info-soft: #d9e5f2;
+
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 0.3s ease-out both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+.dark {
+  --color-paper: #15140f;
+  --color-paper-2: #1d1b16;
+  --color-card: #211f19;
+  --color-ink: #f1ecdf;
+  --color-ink-2: #cbc4b3;
+  --color-ink-3: #a39b88;
+  --color-rule: #3a362d;
+  --color-signal: #f07a55;
+  --color-signal-soft: #3d2219;
+  --color-free: #7cc8a0;
+  --color-free-soft: #1b3027;
+  --color-wait: #e7b458;
+  --color-wait-soft: #3a2c12;
+  --color-info: #8cb7e6;
+  --color-info-soft: #1a2a3c;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-image:
+      radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--color-ink) 7%, transparent) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-paper);
+  }
+}
+
+@layer components {
+  /* Diagonal hatching for busy or closed slots. */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklab, var(--color-ink) 22%, transparent) 0 2px,
+      transparent 2px 7px
+    );
+  }
+
+  .hatch-signal {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklab, var(--color-signal) 45%, transparent) 0 2px,
+      transparent 2px 7px
+    );
+  }
+
+  /* Ticket stub: perforated edge used for booking cards. */
+  .ticket {
+    position: relative;
+    background: var(--color-card);
+    border: 1px solid var(--color-rule);
+  }
+  .ticket::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 5.5rem;
+    border-left: 2px dashed var(--color-rule);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
+  .tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
