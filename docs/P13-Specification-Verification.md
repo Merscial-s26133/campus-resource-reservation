@@ -8,7 +8,8 @@ so they can be found with a text search.
 
 Abbreviations: **U** API unit tests, **A** API endpoint tests, **I**
 integration tests on Supabase, **E** Playwright journeys on the deployed
-site (run 48487113170), **M** manual or scripted check.
+site, **M** manual or scripted check. I and E passed in runs 48487113170
+and 48490388587; the second ran after the last code change.
 
 ## Acceptance criteria (section 14)
 
@@ -35,7 +36,7 @@ site (run 48487113170), **M** manual or scripted check.
 | 19 | Important actions in the audit log | Passed | A: "FR-45 acceptance 19" and audited actions in resource, booking and admin tests; I7 |
 | 20 | Usable on desktop and mobile | Passed after a fix | E at desktop size. M: Playwright at 375 × 812 on the deployed site, pages `/`, `/resources`, `/sign-in`, `/register`, resource detail. The first check found the resource page 626 px wide; fixed in `893be7f` (P12, D11) and re-checked. Signed-in pages were not checked at mobile width |
 | 21 | Automated tests cover rules, transitions, permissions, concurrency | Passed | 173 API tests in CI on every push; see P08 |
-| 22 | Deployed on Render + Supabase, no custom domain, journeys work | Passed | `*.onrender.com` and `*.supabase.co` only; E 5/5 and I 7/7 on production (run 48487113170) |
+| 22 | Deployed on Render + Supabase, no custom domain, journeys work | Passed | `*.onrender.com` and `*.supabase.co` only; E 5/5 and I 7/7 on production (runs 48487113170 and 48490388587) |
 
 **Result: 22 of 22 criteria demonstrated**, with the limits stated for 15
 and 20.

@@ -80,6 +80,9 @@ final run found no test user, booking or resource left in the database.
 | 48486075107 | Integration & E2E | manual | **Failure**: integration 7/7 passed, Playwright 2/5 passed (see P12) |
 | 48486990483 | CI | push, blank-page fix | Success |
 | 48487113170 | Integration & E2E | manual | **Success**: integration 7/7, Playwright 5/5, no retries |
+| 48489634934 | CI | push, mobile layout fix | Success |
+| 48490371367 | CI | push, documents and new notification assertions | Success |
+| 48490388587 | Integration & E2E | manual | **Success**: integration 7/7 (with the new expiry and no-show notification checks), Playwright 5/5; test data removed afterwards |
 
 ## Manual checks on the deployed site
 
