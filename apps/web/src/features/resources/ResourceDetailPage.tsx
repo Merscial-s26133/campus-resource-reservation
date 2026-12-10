@@ -114,7 +114,7 @@ export function ResourceDetailPage() {
         </div>
       </header>
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
+      <div className="grid gap-8 lg:grid-cols-[1fr_20rem] [&>*]:min-w-0">
         <WeekTimeline
           resource={r}
           weekStart={weekStart}

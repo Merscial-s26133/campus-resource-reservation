@@ -63,7 +63,7 @@ export function CataloguePage() {
         <p className="tabular self-end text-xs text-ink-3">Times in {zoneLabel()}</p>
       </PageHeader>
 
-      <div className="grid gap-8 lg:grid-cols-[18rem_1fr]">
+      <div className="grid gap-8 lg:grid-cols-[18rem_1fr] [&>*]:min-w-0">
         <form onSubmit={apply} aria-label="Search and filters" className="flex h-fit flex-col gap-4 border border-ink bg-card p-5 lg:sticky lg:top-24">
           <Field label="Search">
             {(p) => <Input {...p} type="search" placeholder="Name, description, place…" value={draft.q} onChange={update('q')} />}

@@ -53,7 +53,7 @@ export function ManagerDashboard() {
     <>
       <PageHeader eyebrow="Manager" title="Approvals & schedule" />
 
-      <div className="grid gap-10 lg:grid-cols-[1fr_22rem]">
+      <div className="grid gap-10 lg:grid-cols-[1fr_22rem] [&>*]:min-w-0">
         <section aria-labelledby="queue-heading">
           <h2 id="queue-heading" className="mb-4 flex items-center gap-3 text-2xl">
             Waiting for approval

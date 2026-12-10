@@ -356,7 +356,7 @@ export function AdminResources() {
   const navigate = useNavigate();
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
+    <div className="grid gap-8 lg:grid-cols-[1fr_20rem] [&>*]:min-w-0">
       <section className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <h2 className="text-xl">Resources</h2>

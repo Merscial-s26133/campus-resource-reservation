@@ -40,7 +40,7 @@ export function DashboardPage() {
         </div>
       )}
 
-      <div className="grid gap-10 lg:grid-cols-[1fr_22rem]">
+      <div className="grid gap-10 lg:grid-cols-[1fr_22rem] [&>*]:min-w-0">
         <section aria-labelledby="next-heading">
           <div className="mb-4 flex items-baseline justify-between">
             <h2 id="next-heading" className="text-2xl">Coming up</h2>
