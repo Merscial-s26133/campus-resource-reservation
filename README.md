@@ -44,7 +44,7 @@ Everything runs on free tiers. No email service and no custom domain are used.
 ├── supabase/
 │   ├── config.toml
 │   ├── seed.sql                  sample categories, resources, opening hours
-│   └── migrations/               0001 schema, 0002 RLS, 0003 jobs, 0004 API functions
+│   └── migrations/               0001 schema, 0002 RLS, 0003 jobs, 0004 API functions, 0005 grants
 ├── apps/
 │   ├── api/                      Express API (src/domain, routes, services, tests)
 │   └── web/                      React app (src/features, components, lib)
@@ -86,7 +86,7 @@ npm run dev                     # http://localhost:5173
 2. **Authentication → Sign In / Providers → Email**: keep Email enabled and turn
    **Confirm email off**.
 3. Apply the migrations, either with `npx supabase db push` (above) or by
-   pasting `supabase/migrations/0001…0004` in order into the **SQL editor**.
+   pasting `supabase/migrations/0001…0005` in order into the **SQL editor**.
    They enable `btree_gist` and `pg_cron`, create the `resource-images` storage
    bucket with its policies and add `notifications` to the Realtime publication.
 4. Run `supabase/seed.sql` in the SQL editor for sample data.
